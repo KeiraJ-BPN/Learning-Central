@@ -1,0 +1,7 @@
+﻿
+# Videos are hosted on YouTube.
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
