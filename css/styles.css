@@ -1,21 +1,17 @@
 :root {
   --ink: #172b45;
   --muted: #43536b;
-
   --navy: #082d60;
   --pink: #ca0054;
   --pink-dark: #a60045;
   --teal: #006b62;
-
   --paper: #f3f6fa;
   --white: #ffffff;
   --border: #d1dbe7;
   --media-border: #6d7f96;
-
   --link: #005a91;
   --focus: #005fcc;
   --focus-on-dark: #ffdc6b;
-
   --page-width: 70rem;
   --content-width: 56rem;
   --reading-width: 70ch;
@@ -27,7 +23,7 @@
   background: var(--white);
 }
 
-/* Base styles */
+/* Base */
 
 * {
   box-sizing: border-box;
@@ -78,7 +74,7 @@ img {
   height: auto;
 }
 
-/* Page widths and section spacing */
+/* Widths and spacing */
 
 .container,
 .module-section {
@@ -123,24 +119,14 @@ main > .module-section + .module-section {
   background: var(--white);
 }
 
-.header-inner,
-.site-header nav {
+.header-inner {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-}
-
-.header-inner {
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   padding-block: 0.75rem;
 }
-
-.site-header nav {
-  gap: 0.5rem 1.25rem;
-}
-
-/* Interactive elements */
 
 .site-name,
 .site-header nav a,
@@ -151,16 +137,14 @@ main > .module-section + .module-section {
   min-height: 44px;
 }
 
-.site-header nav a,
-.button,
-.resource-link {
-  font-size: 0.95rem;
-}
-
 .site-name {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   color: var(--navy);
   font-size: 1.125rem;
   font-weight: 750;
+  line-height: 1.35;
   text-decoration: none;
 }
 
@@ -168,8 +152,51 @@ main > .module-section + .module-section {
   text-decoration: underline;
 }
 
-.site-header nav a {
+.site-home {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.header-context {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Consistent module menu */
+
+.site-header .module-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.module-nav a {
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 3px solid transparent;
+  font-size: 0.95rem;
   font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.module-nav a:hover {
+  background: var(--paper);
+  text-decoration: underline;
+}
+
+.module-nav a[aria-current="page"] {
+  border-bottom-color: var(--pink);
+  background: var(--paper);
+  color: var(--navy);
+  font-weight: 750;
+}
+
+.module-nav a:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
 }
 
 /* Page introduction */
@@ -184,7 +211,7 @@ main > .module-section + .module-section {
 
 .eyebrow {
   color: var(--teal);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 750;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -226,6 +253,7 @@ main > .module-section + .module-section {
   border-radius: 0.35rem;
   background: var(--pink);
   color: var(--white);
+  font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.5;
   text-align: center;
@@ -283,7 +311,7 @@ main > .module-section + .module-section {
   margin-top: 0.75rem;
 }
 
-/* Cards and resource panels */
+/* Cards */
 
 .module-card,
 .resource-item {
@@ -347,13 +375,18 @@ main > .module-section + .module-section {
 /* Supporting sections */
 
 .task-section,
-.site-footer {
+.site-footer,
+.next-step {
   border-top: 1px solid var(--border);
   background: var(--paper);
 }
 
 .task-section {
   border-bottom: 1px solid var(--border);
+}
+
+.next-step h2 {
+  margin-top: 0.5rem;
 }
 
 /* Instruction lists */
@@ -398,7 +431,7 @@ main > .module-section + .module-section {
   margin-top: 0.5rem;
 }
 
-/* Task briefs */
+/* Task content */
 
 .task-brief {
   width: min(var(--page-width), calc(100% - 2rem));
@@ -451,6 +484,92 @@ main > .module-section + .module-section {
   max-width: var(--reading-width);
 }
 
+/* Expandable task briefs */
+
+.task-accordion {
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--white);
+  scroll-margin-top: 1rem;
+}
+
+.task-accordion > summary {
+  padding: 1.25rem 1.5rem;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.task-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.task-accordion > summary:hover {
+  background: var(--paper);
+}
+
+.task-accordion > summary > .eyebrow {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.task-summary-title {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.summary-action {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--link);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.when-open {
+  display: none;
+}
+
+.task-accordion[open] > summary .when-closed {
+  display: none;
+}
+
+.task-accordion[open] > summary .when-open {
+  display: inline;
+}
+
+.task-accordion[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.task-accordion-content {
+  padding: 1.5rem;
+}
+
+.task-accordion-content .task-panel {
+  padding: 0;
+  border: 0;
+}
+
+.task-accordion-content .task-panel + .task-panel {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.task-accordion-content .task-meta {
+  display: block;
+}
+
+.task-accordion-content .task-meta p + p {
+  margin-top: 0.5rem;
+}
+
 /* Resource lists */
 
 .resource-list {
@@ -480,6 +599,7 @@ main > .module-section + .module-section {
   max-width: 100%;
   margin-top: 0.6rem;
   padding-block: 0.35rem;
+  font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.5;
 }
@@ -517,7 +637,31 @@ main > .module-section + .module-section {
   background: var(--white);
 }
 
-/* Expandable reference material */
+.session-task-note {
+  max-width: var(--reading-width);
+  margin-top: 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--teal);
+  background: var(--paper);
+}
+
+.media-help {
+  margin-top: 0.75rem;
+}
+
+.media-help > summary {
+  min-height: 44px;
+  padding-block: 0.5rem;
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.media-help .reference-content {
+  padding: 0;
+}
+
+/* Expandable references */
 
 .reference-details {
   margin-top: 1rem;
@@ -527,6 +671,7 @@ main > .module-section + .module-section {
 }
 
 .reference-details > summary {
+  min-height: 44px;
   padding: 1rem 1.25rem;
   color: var(--navy);
   font-weight: 700;
@@ -569,6 +714,13 @@ main > .module-section + .module-section {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: start;
   }
+
+  .task-accordion-content .task-panel + .task-panel {
+    padding-top: 0;
+    padding-left: 1.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
 }
 
 /* Smaller screens */
@@ -591,5 +743,20 @@ main > .module-section + .module-section {
   .resource-item,
   .task-panel {
     padding: 1.25rem;
+  }
+
+  .site-header .module-nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .module-nav a {
+    flex: 1 1 6rem;
+    font-size: 0.9rem;
+  }
+
+  .task-accordion > summary,
+  .task-accordion-content {
+    padding: 1.1rem;
   }
 }
